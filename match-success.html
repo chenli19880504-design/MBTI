@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>匹配成功！</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .success-animation {
+            animation: successPulse 1s ease-out;
+        }
+        
+        @keyframes successPulse {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            animation: confettiFall 3s linear;
+            z-index: 1000;
+        }
+        
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-blue-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Success Header -->
+        <header class="text-center mb-8 fade-in">
+            <div class="success-animation inline-block">
+                <div class="w-20 h-20 mx-auto bg-green-500 rounded-full flex items-center justify-center mb-4">
+                    <svg class="w-12 h-12 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">匹配成功！</h1>
+            <p class="text-gray-600">恭喜你找到了志同道合的朋友</p>
+        </header>
+
+        <!-- Match Result Card -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-6 fade-in">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">你的新朋友</h2>
+                
+                <!-- Friend Profile -->
+                <div class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl p-6 mb-6">
+                    <div class="flex items-center justify-center mb-4">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-white text-2xl font-bold">
+                            <span id="friend-avatar">A</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-center">
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold" id="friend-mbti">ENFP</span>
+                            <span class="ml-2 text-gray-600" id="friend-title">竞选者</span>
+                        </div>
+                        
+                        <div class="text-sm text-gray-600 space-y-1">
+                            <p>性别: <span id="friend-gender" class="font-medium">女性</span></p>
+                            <p>年龄: <span id="friend-age" class="font-medium">25岁</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Compatibility Score -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">匹配度</h3>
+                    <div class="flex items-center justify-center">
+                        <div class="text-4xl font-bold text-green-500" id="compatibility-score">92%</div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mt-2">
+                        <div class="bg-gradient-to-r from-green-400 to-green-600 h-3 rounded-full" style="width: 92%"></div>
+                    </div>
+                </div>
+                
+                <!-- Compatibility Analysis -->
+                <div class="bg-blue-50 rounded-lg p-4 text-left">
+                    <h4 class="font-semibold text-gray-800 mb-2">匹配分析</h4>
+                    <p class="text-gray-700 text-sm" id="compatibility-analysis">
+                        你们都是充满激情和创造力的人，能够相互激发对方的灵感。你的理性思维能够平衡对方的感性，而对方的热情能够为你的生活带来更多色彩。
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="border-t pt-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 text-center">联系方式</h3>
+                <div class="bg-gray-50 rounded-lg p-4">
+                    <div class="flex items-center justify-center space-x-2 mb-4">
+                        <span class="text-gray-600">联系方式:</span>
+                        <span class="font-medium" id="contact-type">QQ</span>
+                        <span class="font-mono bg-white px-3 py-1 rounded border" id="contact-number">123456789</span>
+                    </div>
+                    
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="copyContact()" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/>
+                                <path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/>
+                            </svg>
+                            复制号码
+                        </button>
+                        <button onclick="openContact()" class="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition flex items-center">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"/>
+                            </svg>
+                            打开应用
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-6 fade-in">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">接下来做什么？</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-purple-50 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                        <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center text-white mr-3">
+                            <span class="text-sm font-bold">1</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">添加好友</h4>
+                    </div>
+                    <p class="text-gray-600 text-sm">通过上面的联系方式添加你的新朋友</p>
+                </div>
+                
+                <div class="bg-blue-50 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white mr-3">
+                            <span class="text-sm font-bold">2</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">开始交流</h4>
+                    </div>
+                    <p class="text-gray-600 text-sm">打个招呼，介绍自己，开始你们的友谊</p>
+                </div>
+                
+                <div class="bg-green-50 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                        <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white mr-3">
+                            <span class="text-sm font-bold">3</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">分享体验</h4>
+                    </div>
+                    <p class="text-gray-600 text-sm">告诉朋友你是如何通过MBTI找到他们的</p>
+                </div>
+                
+                <div class="bg-yellow-50 rounded-lg p-4">
+                    <div class="flex items-center mb-2">
+                        <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center text-white mr-3">
+                            <span class="text-sm font-bold">4</span>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">保持联系</h4>
+                    </div>
+                    <p class="text-gray-600 text-sm">定期联系，培养你们的友谊</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex justify-center space-x-4 fade-in">
+            <button onclick="shareResult()" class="px-6 py-3 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-lg hover:from-purple-600 hover:to-blue-600 transition">
+                分享匹配结果
+            </button>
+            <button onclick="findMoreFriends()" class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition">
+                寻找更多朋友
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载时显示匹配结果
+        function init() {
+            const matchResult = JSON.parse(localStorage.getItem('matchResult'));
+            if (!matchResult) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            displayMatchResult(matchResult);
+            createConfetti();
+        }
+        
+        // 显示匹配结果
+        function displayMatchResult(matchResult) {
+            // 模拟匹配结果数据（实际应该从后端获取）
+            const mockData = {
+                friend: {
+                    mbti: 'ENFP',
+                    title: '竞选者',
+                    gender: '女性',
+                    age: '25岁',
+                    contactType: 'QQ',
+                    contactNumber: '123456789',
+                    avatar: 'B'
+                },
+                compatibility: 92,
+                analysis: '你们都是充满激情和创造力的人，能够相互激发对方的灵感。你的理性思维能够平衡对方的感性，而对方的热情能够为你的生活带来更多色彩。'
+            };
+            
+            // 更新页面内容
+            document.getElementById('friend-avatar').textContent = mockData.friend.avatar;
+            document.getElementById('friend-mbti').textContent = mockData.friend.mbti;
+            document.getElementById('friend-title').textContent = mockData.friend.title;
+            document.getElementById('friend-gender').textContent = mockData.friend.gender;
+            document.getElementById('friend-age').textContent = mockData.friend.age;
+            document.getElementById('compatibility-score').textContent = mockData.compatibility + '%';
+            document.getElementById('compatibility-analysis').textContent = mockData.analysis;
+            document.getElementById('contact-type').textContent = mockData.friend.contactType;
+            document.getElementById('contact-number').textContent = mockData.friend.contactNumber;
+            
+            // 更新匹配度进度条
+            setTimeout(() => {
+                document.querySelector('.bg-gradient-to-r.from-green-400').style.width = mockData.compatibility + '%';
+            }, 500);
+        }
+        
+        // 创建彩纸效果
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    confetti.style.backgroundColor = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffd93d'][Math.floor(Math.random() * 5)];
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+        
+        // 复制联系方式
+        function copyContact() {
+            const contactNumber = document.getElementById('contact-number').textContent;
+            navigator.clipboard.writeText(contactNumber).then(() => {
+                showToast('联系方式已复制到剪贴板');
+            }).catch(() => {
+                showToast('复制失败，请手动复制');
+            });
+        }
+        
+        // 打开联系应用
+        function openContact() {
+            const contactType = document.getElementById('contact-type').textContent;
+            showToast(`正在打开${contactType}...`);
+            
+            // 这里可以根据不同的联系类型打开不同的应用
+            if (contactType === 'QQ') {
+                // 实际应用中可以调用QQ的URL scheme
+                console.log('打开QQ');
+            } else if (contactType === '钉钉') {
+                // 实际应用中可以调用钉钉的URL scheme
+                console.log('打开钉钉');
+            }
+        }
+        
+        // 分享结果
+        function shareResult() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'MBTI性格匹配成功！',
+                    text: '我通过MBTI性格测试找到了志同道合的朋友！',
+                    url: window.location.href
+                });
+            } else {
+                showToast('分享功能不可用');
+            }
+        }
+        
+        // 寻找更多朋友
+        function findMoreFriends() {
+            if (confirm('确定要寻找更多朋友吗？这将重新开始匹配流程。')) {
+                localStorage.removeItem('matchResult');
+                window.location.href = 'matching.html';
+            }
+        }
+        
+        // 显示提示信息
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed top-4 right-4 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg z-50';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2000);
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

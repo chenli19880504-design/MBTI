@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI性格测试结果</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .result-card {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .trait-bar {
+            transition: width 1s ease-out;
+        }
+        
+        .personality-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-blue-50 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">你的性格测试结果</h1>
+            <p class="text-gray-600">了解你的性格类型，找到志同道合的朋友</p>
+        </header>
+
+        <!-- Result Container -->
+        <div id="result-container" class="result-card">
+            <!-- MBTI Type Display -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-6 text-center">
+                <div class="personality-badge inline-block bg-gradient-to-r from-purple-500 to-blue-500 text-white px-8 py-4 rounded-2xl mb-4">
+                    <span class="text-3xl font-bold" id="mbti-type">INTJ</span>
+                </div>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-2" id="personality-title">建筑师</h2>
+                <p class="text-gray-600" id="personality-description">理性、独立的思考者，具有强烈的战略思维</p>
+            </div>
+
+            <!-- Personality Traits -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-6">性格维度分析</h3>
+                
+                <div class="space-y-4">
+                    <div class="trait-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">外向 (E) vs 内向 (I)</span>
+                            <span class="text-gray-600" id="ei-score">75% 内向</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="trait-bar bg-gradient-to-r from-blue-400 to-purple-400 h-3 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="trait-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">感觉 (S) vs 直觉 (N)</span>
+                            <span class="text-gray-600" id="sn-score">60% 直觉</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="trait-bar bg-gradient-to-r from-green-400 to-blue-400 h-3 rounded-full" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="trait-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">思考 (T) vs 情感 (F)</span>
+                            <span class="text-gray-600" id="tf-score">80% 思考</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="trait-bar bg-gradient-to-r from-orange-400 to-red-400 h-3 rounded-full" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="trait-item">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-700">判断 (J) vs 知觉 (P)</span>
+                            <span class="text-gray-600" id="jp-score">70% 判断</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="trait-bar bg-gradient-to-r from-purple-400 to-pink-400 h-3 rounded-full" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Description -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">性格特征详解</h3>
+                <div class="prose max-w-none text-gray-700" id="detailed-description">
+                    <p>作为建筑师型人格，你是一个理性且独立的思考者。你具有强烈的战略思维能力，善于制定长期计划和目标。你重视智慧和能力，总是追求知识和理解。</p>
+                    
+                    <h4 class="font-semibold mt-4 mb-2">你的优势：</h4>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li>战略思维能力强，善于看到全局</li>
+                        <li>独立自主，不依赖他人</li>
+                        <li>理性决策，不受情绪影响</li>
+                        <li>追求完美，高标准要求自己</li>
+                    </ul>
+                    
+                    <h4 class="font-semibold mt-4 mb-2">适合的朋友类型：</h4>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li>能够理解你深度思考的人</li>
+                        <li>有自己独立见解的人</li>
+                        <li>能够进行有深度对话的人</li>
+                        <li>尊重你独处需求的人</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Contact Input Section -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 mb-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">留下联系方式</h3>
+                <p class="text-gray-600 mb-6">为了让你匹配的朋友能够添加你，请留下你的QQ或钉钉号码</p>
+                
+                <form id="contact-form" class="space-y-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">联系方式类型</label>
+                        <select id="contact-type" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                            <option value="qq">QQ</option>
+                            <option value="dingtalk">钉钉</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 mb-2">账号号码</label>
+                        <input type="text" id="contact-number" placeholder="请输入你的QQ或钉钉号码" 
+                               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                               required>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-gradient-to-r from-purple-500 to-blue-500 text-white py-3 rounded-lg hover:from-purple-600 hover:to-blue-600 transition">
+                        提交并开始匹配
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // MBTI类型数据库
+        const personalityDatabase = {
+            'INTJ': {
+                title: '建筑师',
+                description: '理性、独立的思考者，具有强烈的战略思维',
+                detailed: '作为建筑师型人格，你是一个理性且独立的思考者。你具有强烈的战略思维能力，善于制定长期计划和目标。你重视智慧和能力，总是追求知识和理解。',
+                strengths: ['战略思维能力强，善于看到全局', '独立自主，不依赖他人', '理性决策，不受情绪影响', '追求完美，高标准要求自己'],
+                friends: ['能够理解你深度思考的人', '有自己独立见解的人', '能够进行有深度对话的人', '尊重你独处需求的人']
+            },
+            'INTP': {
+                title: '逻辑学家',
+                description: '创新的思想家，对理论知识充满好奇',
+                detailed: '作为逻辑学家型人格，你是一个创新的思考者，对理论知识充满好奇。你喜欢探索复杂的概念和想法，总是寻找事物背后的逻辑和原理。',
+                strengths: ['逻辑思维能力强', '创新思维，善于解决问题', '客观理性', '适应能力强'],
+                friends: ['能够进行智力讨论的人', '尊重你思维方式的人', '有好奇心的人', '能够接受你独特观点的人']
+            },
+            'ENTJ': {
+                title: '指挥官',
+                description: '天生的领导者，善于组织和激励他人',
+                detailed: '作为指挥官型人格，你是天生的领导者。你善于组织资源，制定计划，并激励他人朝着共同目标努力。你具有强烈的决心和自信心。',
+                strengths: ['领导能力强', '目标导向', '决策果断', '善于激励他人'],
+                friends: ['有野心和目标的人', '能够支持你领导的人', '积极向上的人', '能够给你反馈的人']
+            },
+            'ENTP': {
+                title: '辩论家',
+                description: '聪明好奇的思想家，喜欢探索新的可能性',
+                detailed: '作为辩论家型人格，你是一个聪明好奇的思想家。你喜欢探索新的可能性，挑战传统观念，并与他人进行有深度的讨论。',
+                strengths: ['思维敏捷', '创新能力强', '善于沟通', '适应变化'],
+                friends: ['能够与你辩论的人', '思想开放的人', '有创造力的人', '不害怕挑战的人']
+            },
+            'INFJ': {
+                title: '提倡者',
+                description: '理想主义的组织者，有强烈的价值观',
+                detailed: '作为提倡者型人格，你是一个理想主义的组织者。你有强烈的价值观和信念，总是希望能够帮助他人并让世界变得更美好。',
+                strengths: ['有强烈的价值观', '善于理解他人', '创造力强', '致力于帮助他人'],
+                friends: ['有相似价值观的人', '能够理解你深度的人', '有同情心的人', '支持你理想的人']
+            },
+            'INFP': {
+                title: '调停者',
+                description: '理想主义的和谐者，总是寻求善意',
+                detailed: '作为调停者型人格，你是一个理想主义的和谐者。你总是寻求善意，希望能够理解他人并被理解。你有丰富的内心世界和强烈的价值观。',
+                strengths: ['有强烈的价值观', '富有创造力', '善于理解他人', '追求和谐'],
+                friends: ['能够理解你内心世界的人', '有相似价值观的人', '有创造力的人', '善良包容的人']
+            },
+            'ENFJ': {
+                title: '主人公',
+                description: '天生的领导者，充满激情和魅力',
+                detailed: '作为主人公型人格，你是天生的领导者，充满激情和魅力。你善于激励他人，帮助人们发挥潜能，并创造积极的变化。',
+                strengths: ['领导能力强', '善于激励他人', '有同理心', '沟通能力强'],
+                friends: ['有积极态度的人', '需要指导的人', '能够给你反馈的人', '有成长心态的人']
+            },
+            'ENFP': {
+                title: '竞选者',
+                description: '热情洋溢的鼓舞者，善于连接他人',
+                detailed: '作为竞选者型人格，你是一个热情洋溢的鼓舞者。你善于连接他人，创造积极的氛围，并激励人们追求自己的梦想。',
+                strengths: ['热情洋溢', '善于社交', '创造力强', '积极乐观'],
+                friends: ['能够分享你热情的人', '有创造力的人', '积极向上的人', '能够给你自由的人']
+            },
+            'ISTJ': {
+                title: '物流师',
+                description: '可靠的实用主义者，值得信赖',
+                detailed: '作为物流师型人格，你是一个可靠的实用主义者。你值得信赖，总是履行自己的承诺，并以实际的方式处理问题。',
+                strengths: ['可靠值得信赖', '注重细节', '有责任感', '实用主义'],
+                friends: ['可靠的人', '有责任感的人', '实际的人', '能够依赖你的人']
+            },
+            'ISFJ': {
+                title: '守护者',
+                description: '温暖的守护者，总是照顾他人',
+                detailed: '作为守护者型人格，你是一个温暖的守护者。你总是照顾他人，确保他们的需求得到满足，并创造和谐的环境。',
+                strengths: ['有爱心', '可靠', '注重细节', '善于照顾他人'],
+                friends: ['需要照顾的人', '能够欣赏你付出的人', '有家庭观念的人', '温暖的人']
+            },
+            'ESTJ': {
+                title: '总经理',
+                description: '高效的管理者，善于组织',
+                detailed: '作为总经理型人格，你是一个高效的管理者。你善于组织资源和人员，确保事情按计划进行，并达到预期目标。',
+                strengths: ['组织能力强', '高效', '有责任感', '目标导向'],
+                friends: ['有组织能力的人', '可靠的人', '有共同目标的人', '能够支持你计划的人']
+            },
+            'ESFJ': {
+                title: '执政官',
+                description: '热情的帮助者，善于协调',
+                detailed: '作为执政官型人格，你是一个热情的帮助者。你善于协调人际关系，确保每个人的需求得到满足，并创造和谐的环境。',
+                strengths: ['善于协调', '有爱心', '社交能力强', '可靠'],
+                friends: ['社交活跃的人', '需要帮助的人', '能够欣赏你付出的人', '有家庭观念的人']
+            },
+            'ISTP': {
+                title: '鉴赏家',
+                description: '灵活的实践者，善于解决问题',
+                detailed: '作为鉴赏家型人格，你是一个灵活的实践者。你善于解决实际问题，喜欢动手操作，并能够在压力下保持冷静。',
+                strengths: ['实践能力强', '灵活适应', '问题解决能力', '冷静理性'],
+                friends: ['实际的人', '能够给你自由的人', '有共同兴趣的人', '不过分情绪化的人']
+            },
+            'ISFP': {
+                title: '探险家',
+                description: '温和的艺术者，追求美感',
+                detailed: '作为探险家型人格，你是一个温和的艺术者。你追求美感，重视个人价值观，并希望能够以自己的方式生活。',
+                strengths: ['有艺术天赋', '价值观明确', '温和友善', '适应能力强'],
+                friends: ['能够理解你艺术追求的人', '尊重你个人空间的人', '有相似价值观的人', '温和的人']
+            },
+            'ESTP': {
+                title: '企业家',
+                description: '精力充沛的实干家，喜欢挑战',
+                detailed: '作为企业家型人格，你是一个精力充沛的实干家。你喜欢挑战，善于抓住机会，并能够在快速变化的环境中表现出色。',
+                strengths: ['行动力强', '适应变化', '善于抓住机会', '精力充沛'],
+                friends: ['活跃的人', '能够与你一起冒险的人', '实际的人', '不过分计划的人']
+            },
+            'ESFP': {
+                title: '娱乐家',
+                description: '热情的表演者，善于营造欢乐',
+                detailed: '作为娱乐家型人格，你是一个热情的表演者。你善于营造欢乐的氛围，喜欢与人互动，并能够让周围的人感到快乐。',
+                strengths: ['社交能力强', '热情洋溢', '善于营造氛围', '乐观积极'],
+                friends: ['社交活跃的人', '能够分享你快乐的人', '积极的人', '喜欢娱乐的人']
+            }
+        };
+
+        // 页面加载时获取测试结果
+        function loadTestResult() {
+            const testData = JSON.parse(localStorage.getItem('mbtiTestResult'));
+            if (!testData) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            displayResult(testData);
+        }
+
+        // 显示测试结果
+        function displayResult(testData) {
+            const personality = personalityDatabase[testData.mbtiType] || personalityDatabase['INTJ'];
+            
+            // 更新基本信息
+            document.getElementById('mbti-type').textContent = testData.mbtiType;
+            document.getElementById('personality-title').textContent = personality.title;
+            document.getElementById('personality-description').textContent = personality.description;
+            
+            // 更新详细描述
+            const detailedHTML = `
+                <p>${personality.detailed}</p>
+                
+                <h4 class="font-semibold mt-4 mb-2">你的优势：</h4>
+                <ul class="list-disc pl-6 space-y-1">
+                    ${personality.strengths.map(strength => `<li>${strength}</li>`).join('')}
+                </ul>
+                
+                <h4 class="font-semibold mt-4 mb-2">适合的朋友类型：</h4>
+                <ul class="list-disc pl-6 space-y-1">
+                    ${personality.friends.map(friend => `<li>${friend}</li>`).join('')}
+                </ul>
+            `;
+            document.getElementById('detailed-description').innerHTML = detailedHTML;
+            
+            // 计算并显示维度得分
+            calculateDimensionScores(testData.answers);
+        }
+
+        // 计算维度得分
+        function calculateDimensionScores(answers) {
+            let eCount = 0, iCount = 0;
+            let sCount = 0, nCount = 0;
+            let tCount = 0, fCount = 0;
+            let jCount = 0, pCount = 0;
+
+            Object.values(answers).forEach(value => {
+                switch(value) {
+                    case 'E': eCount++; break;
+                    case 'I': iCount++; break;
+                    case 'S': sCount++; break;
+                    case 'N': nCount++; break;
+                    case 'T': tCount++; break;
+                    case 'F': fCount++; break;
+                    case 'J': jCount++; break;
+                    case 'P': pCount++; break;
+                }
+            });
+
+            // 计算百分比
+            const eiTotal = eCount + iCount;
+            const snTotal = sCount + nCount;
+            const tfTotal = tCount + fCount;
+            const jpTotal = jCount + pCount;
+
+            const eiPercent = eiTotal > 0 ? Math.round((iCount / eiTotal) * 100) : 50;
+            const snPercent = snTotal > 0 ? Math.round((nCount / snTotal) * 100) : 50;
+            const tfPercent = tfTotal > 0 ? Math.round((tCount / tfTotal) * 100) : 50;
+            const jpPercent = jpTotal > 0 ? Math.round((jCount / jpTotal) * 100) : 50;
+
+            // 更新显示
+            document.getElementById('ei-score').textContent = `${eiPercent}% ${eiPercent > 50 ? '内向' : '外向'}`;
+            document.getElementById('sn-score').textContent = `${snPercent}% ${snPercent > 50 ? '直觉' : '感觉'}`;
+            document.getElementById('tf-score').textContent = `${tfPercent}% ${tfPercent > 50 ? '思考' : '情感'}`;
+            document.getElementById('jp-score').textContent = `${jpPercent}% ${jpPercent > 50 ? '判断' : '知觉'}`;
+
+            // 更新进度条
+            setTimeout(() => {
+                document.querySelectorAll('.trait-bar')[0].style.width = eiPercent + '%';
+                document.querySelectorAll('.trait-bar')[1].style.width = snPercent + '%';
+                document.querySelectorAll('.trait-bar')[2].style.width = tfPercent + '%';
+                document.querySelectorAll('.trait-bar')[3].style.width = jpPercent + '%';
+            }, 100);
+        }
+
+        // 处理联系表单提交
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            
+            const contactType = document.getElementById('contact-type').value;
+            const contactNumber = document.getElementById('contact-number').value;
+            
+            // 获取测试数据
+            const testData = JSON.parse(localStorage.getItem('mbtiTestResult'));
+            
+            // 添加联系信息
+            testData.contactType = contactType;
+            testData.contactNumber = contactNumber;
+            testData.ip = '获取IP中...'; // 这里应该通过后端获取真实IP
+            
+            // 保存更新后的数据
+            localStorage.setItem('mbtiTestResult', JSON.stringify(testData));
+            
+            // 发送到后端
+            sendToBackend(testData);
+            
+            // 跳转到匹配页面
+            window.location.href = 'matching.html';
+        }
+
+        // 发送数据到后端
+        async function sendToBackend(data) {
+            try {
+                const response = await fetch('/api/submit-test', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                if (!response.ok) {
+                    console.error('提交失败');
+                }
+            } catch (error) {
+                console.error('网络错误:', error);
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTestResult();
+            
+            // 绑定表单提交事件
+            document.getElementById('contact-form').addEventListener('submit', handleContactSubmit);
+        });
+    </script>
+</body>
+</html>

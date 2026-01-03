@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>匹配中...</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .matching-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        .rotate-slow {
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .dot-flashing {
+            animation: dotFlashing 1.4s infinite linear alternate;
+        }
+        
+        @keyframes dotFlashing {
+            0%, 20% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            80%, 100% {
+                opacity: 0;
+            }
+        }
+        
+        .dot-flashing:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        
+        .dot-flashing:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-blue-50 min-h-screen flex items-center justify-center">
+    <div class="container mx-auto px-4 max-w-2xl">
+        <!-- Matching Status Card -->
+        <div class="bg-white rounded-2xl shadow-xl p-12 text-center">
+            <!-- Loading Animation -->
+            <div class="mb-8">
+                <div class="w-24 h-24 mx-auto bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center">
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center">
+                        <div class="w-16 h-16 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full rotate-slow"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Status Text -->
+            <h1 class="text-3xl font-bold text-gray-800 mb-4">正在为你匹配朋友</h1>
+            <p class="text-gray-600 mb-8">我们正在根据你的性格特征寻找最合适的朋友</p>
+            
+            <!-- Progress Dots -->
+            <div class="flex justify-center space-x-2 mb-8">
+                <div class="w-3 h-3 bg-purple-500 rounded-full dot-flashing"></div>
+                <div class="w-3 h-3 bg-purple-500 rounded-full dot-flashing"></div>
+                <div class="w-3 h-3 bg-purple-500 rounded-full dot-flashing"></div>
+            </div>
+            
+            <!-- Matching Steps -->
+            <div class="space-y-4 mb-8">
+                <div class="flex items-center justify-center">
+                    <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center text-white mr-3">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <span class="text-gray-700">性格分析完成</span>
+                </div>
+                
+                <div class="flex items-center justify-center">
+                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white mr-3 matching-animation">
+                        <div class="w-2 h-2 bg-white rounded-full"></div>
+                    </div>
+                    <span class="text-gray-700">搜索匹配对象</span>
+                </div>
+                
+                <div class="flex items-center justify-center">
+                    <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center text-white mr-3">
+                        <div class="w-2 h-2 bg-white rounded-full"></div>
+                    </div>
+                    <span class="text-gray-400">等待匹配确认</span>
+                </div>
+            </div>
+            
+            <!-- User Info Summary -->
+            <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                <div class="flex items-center justify-center space-x-6 text-sm text-gray-600">
+                    <div class="flex items-center">
+                        <span class="font-semibold">性格类型:</span>
+                        <span class="ml-1" id="user-mbti">INTJ</span>
+                    </div>
+                    <div class="flex items-center">
+                        <span class="font-semibold">期望朋友:</span>
+                        <span class="ml-1" id="friend-preference">同性，年龄相仿</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tips -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <p class="text-sm text-blue-700">
+                    <strong>提示：</strong>匹配过程通常需要几分钟时间，请耐心等待。找到合适的朋友后，我们会立即通知你。
+                </p>
+            </div>
+        </div>
+        
+        <!-- Cancel Button -->
+        <div class="text-center mt-6">
+            <button onclick="cancelMatching()" class="px-6 py-2 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition">
+                取消匹配
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let matchingInterval;
+        let userId;
+        
+        // 页面加载时初始化
+        function init() {
+            // 获取用户数据
+            const testData = JSON.parse(localStorage.getItem('mbtiTestResult'));
+            if (!testData) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // 显示用户信息
+            document.getElementById('user-mbti').textContent = testData.mbtiType;
+            
+            // 解析朋友偏好
+            const preferenceMap = {
+                'same_age_similar': '同性，年龄相仿',
+                'opposite_age_similar': '异性，年龄相仿',
+                'same_age_any': '同性，年龄不限',
+                'opposite_age_any': '异性，年龄不限',
+                'any_any': '性别年龄都不限'
+            };
+            document.getElementById('friend-preference').textContent = preferenceMap[testData.friendPreference] || '不限';
+            
+            // 生成用户ID
+            userId = generateUserId();
+            
+            // 开始检查匹配状态
+            startMatchingCheck();
+        }
+        
+        // 生成用户ID
+        function generateUserId() {
+            return 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+        
+        // 开始检查匹配状态
+        function startMatchingCheck() {
+            // 每5秒检查一次匹配状态
+            matchingInterval = setInterval(checkMatchingStatus, 5000);
+            
+            // 立即检查一次
+            checkMatchingStatus();
+        }
+        
+        // 检查匹配状态
+        async function checkMatchingStatus() {
+            try {
+                const response = await fetch(`/api/check-matching-status?userId=${userId}`);
+                const data = await response.json();
+                
+                if (data.status === 'matched') {
+                    // 匹配成功，跳转到结果页面
+                    clearInterval(matchingInterval);
+                    showMatchSuccess(data.matchInfo);
+                } else if (data.status === 'cancelled') {
+                    // 匹配被取消
+                    clearInterval(matchingInterval);
+                    showMatchCancelled();
+                }
+            } catch (error) {
+                console.error('检查匹配状态失败:', error);
+            }
+        }
+        
+        // 显示匹配成功
+        function showMatchSuccess(matchInfo) {
+            // 保存匹配信息
+            localStorage.setItem('matchResult', JSON.stringify(matchInfo));
+            
+            // 跳转到匹配成功页面
+            window.location.href = 'match-success.html';
+        }
+        
+        // 显示匹配取消
+        function showMatchCancelled() {
+            const container = document.querySelector('.bg-white');
+            container.innerHTML = `
+                <div class="text-center py-12">
+                    <div class="w-16 h-16 mx-auto bg-red-100 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">匹配已取消</h2>
+                    <p class="text-gray-600 mb-8">很抱歉，你的匹配请求已被取消</p>
+                    <div class="space-x-4">
+                        <button onclick="restartMatching()" class="px-6 py-3 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-lg hover:from-purple-600 hover:to-blue-600 transition">
+                            重新匹配
+                        </button>
+                        <button onclick="goHome()" class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition">
+                            返回首页
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // 取消匹配
+        async function cancelMatching() {
+            if (confirm('确定要取消匹配吗？')) {
+                try {
+                    await fetch(`/api/cancel-matching?userId=${userId}`, { method: 'POST' });
+                    clearInterval(matchingInterval);
+                    showMatchCancelled();
+                } catch (error) {
+                    console.error('取消匹配失败:', error);
+                }
+            }
+        }
+        
+        // 重新开始匹配
+        function restartMatching() {
+            location.reload();
+        }
+        
+        // 返回首页
+        function goHome() {
+            window.location.href = 'index.html';
+        }
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
